@@ -1,7 +1,13 @@
+
 include(cstone_add_performance_test)
 
 cstone_add_performance_test(octree.cpp octree_perf)
 cstone_add_performance_test(peers.cpp peers_perf)
+cstone_add_performance_test(example.cpp example)
+
+# Example: link HDF5 to a target (uncomment and adapt as needed)
+target_include_directories(example PRIVATE ${HDF5_INCLUDE_DIRS})
+target_link_libraries(example PRIVATE ${HDF5_LIBRARIES} ${HDF5_CXX_LIBRARIES})
 
 #if(CMAKE_CUDA_COMPILER OR CMAKE_HIP_COMPILER)
 if(CMAKE_CUDA_COMPILER) # disabled for HIP

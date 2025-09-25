@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(cornerstone-octree CXX)
+project(cornerstone-octree C CXX)
 set(CMAKE_CXX_STANDARD 20)
 
-find_package(MPI)
+find_package(MPI REQUIRED C)
 find_package(OpenMP REQUIRED)
+find_package(HDF5 REQUIRED COMPONENTS C CXX)
+
 
 # if INTERFACE_LINK_OPTIONS for OpenMP_CXX is not set, we set
 # INTERAFACE_LINK_OPTIONS = INTERFACE_COMPILE_OPTIONS
